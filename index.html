@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Forest Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <h1>Forest Snake</h1>
+          <p>Arrows / WASD • Space = pause • R = restart</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="pill">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="pill">
+          <span>High</span>
+          <strong id="highScore">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="gameShell">
+      <canvas id="game" width="720" height="480" aria-label="Snake game canvas"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <h2 id="overlayTitle">Forest Snake</h2>
+          <p id="overlayText">
+            Eat the forest fruit. Don’t hit walls or yourself.
+          </p>
+          <div class="buttons">
+            <button id="btnStart" class="primary">Start</button>
+            <button id="btnRestart">Restart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Tip: Keep your turns early. The snake won’t reverse into itself.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

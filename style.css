@@ -1,0 +1,237 @@
+/* ===== Reset & base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Arial, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #0b2f18 0%,
+    #06140b 45%,
+    #040d08 100%
+  );
+  color: #e7f7eb;
+}
+
+/* ===== Layout ===== */
+.wrap {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px 22px;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #aaffc2, #2ecc71);
+  box-shadow: 0 0 14px rgba(90, 220, 140, 0.7);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: rgba(220, 255, 230, 0.7);
+}
+
+/* ===== HUD ===== */
+.hud {
+  display: flex;
+  gap: 10px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 70, 45, 0.6);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(120, 255, 170, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.pill span {
+  font-size: 0.7rem;
+  color: rgba(210, 255, 225, 0.65);
+}
+
+.pill strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ===== Game shell ===== */
+.gameShell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 45, 26, 0.85),
+    rgba(6, 20, 11, 0.9)
+  );
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(140, 255, 190, 0.08);
+}
+
+/* ===== Canvas ===== */
+#game {
+  display: block;
+  border-radius: 18px;
+  background: transparent;
+}
+
+/* ===== Overlay ===== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  border-radius: 18px;
+}
+
+.card {
+  width: min(90%, 360px);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 70, 40, 0.95),
+    rgba(8, 32, 18, 0.95)
+  );
+  border-radius: 18px;
+  padding: 22px 20px 20px;
+  text-align: center;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(140, 255, 190, 0.12);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.card p {
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: rgba(225, 255, 235, 0.75);
+}
+
+/* ===== Buttons ===== */
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #eafff0;
+  background: rgba(70, 180, 115, 0.35);
+  border: 1px solid rgba(140, 255, 190, 0.25);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+}
+
+button:hover {
+  background: rgba(90, 220, 140, 0.45);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+button.primary {
+  background: linear-gradient(
+    180deg,
+    #6bffad,
+    #2ecc71
+  );
+  color: #0a2414;
+  border: none;
+  box-shadow:
+    0 10px 20px rgba(46, 204, 113, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+button.primary:hover {
+  filter: brightness(1.05);
+}
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(210, 255, 225, 0.55);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 820px) {
+  #game {
+    width: 100%;
+    height: auto;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hud {
+    align-self: flex-end;
+  }
+}
